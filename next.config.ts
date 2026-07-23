@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'lms.signalsmind.com',
+        hostname: 'lms.pixelstack.cloud',
         port: '',
         pathname: '/**',
       },

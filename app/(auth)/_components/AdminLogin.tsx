@@ -16,7 +16,7 @@ import toast from 'react-hot-toast'
 import Link from 'next/link'
 
 export default function AdminLogin() {
-    const { register, handleSubmit, formState: { errors } } = useForm();
+    const { register, handleSubmit, setValue, formState: { errors } } = useForm();
 
     const [isLoading, setIsLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
@@ -49,6 +49,20 @@ export default function AdminLogin() {
                         <p className=" text-center text-lg mt-4 font-medium font-sans">Let’s sign in to your account</p>
                     </div>
                     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                        {/* Demo Credentials */}
+                        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                            <p className="text-sm font-semibold text-slate-700 mb-2">Quick Demo Access:</p>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setValue('email', 'admin@admin.com', { shouldValidate: true });
+                                    setValue('password', '123456', { shouldValidate: true });
+                                }}
+                                className="w-full px-3 py-2 text-xs font-medium text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-lg transition-colors cursor-pointer"
+                            >
+                                🛠️ Fill Admin Demo Credentials
+                            </button>
+                        </div>
                         <Button
                             type="button"
                             variant="outline"

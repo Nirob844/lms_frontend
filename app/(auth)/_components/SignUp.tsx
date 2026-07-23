@@ -53,7 +53,6 @@ export default function SignUp() {
                 <SignUpLeftSide
                     onSubmit={registerLogic.handleRegister}
                     isLoading={registerLogic.isLoading}
-                    handleGoogleLogin={registerLogic.handleGoogleLogin}
                 />
                 <SignUpRightSide />
             </div>

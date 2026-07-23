@@ -7,6 +7,7 @@ import { FiLogOut } from 'react-icons/fi';
 import LoadingOverlay from '@/components/Resuable/LoadingOverlay';
 import { useLogoutMutation } from '@/rtk/api/authApi';
 import SideBarMenuAdmin from './SidebarMenuAdmin';
+import Logo from '@/components/Icons/Logo';
 
 interface SidebarProps {
     isMobileMenuOpen: boolean;
@@ -46,23 +47,18 @@ export default function SidebarAdmin({ isMobileMenuOpen, onMobileMenuClose }: Si
         `}
             >
                 {/* Header */}
-                <div className="flex relative items-center justify-between p-5 pb-5">
-                    <div className={`
-            transition-all duration-300 ease-in-out
-            ${isCollapsed ? 'opacity-0 max-w-0 w-0' : 'opacity-100 max-w-[240px] w-full'}
-          `}>
-                        <div className="flex items-center gap-4">
-
-                            <span
-                                className={`transition-all duration-300 ease-in-out inline-block align-middle
-  ${isCollapsed ? 'opacity-0 max-w-0 ml-0' : 'opacity-100 max-w-[160px] ml-2'}
-  overflow-hidden whitespace-nowrap`}
-                            >
-                                <h2 className="text-lg uppercase font-semibold leading-6 py-2 text-[#1D1F2C] font-sans">
-                                    Logo Here <br /> LMS
-                                </h2>
-                            </span>
-                        </div>
+                <div className={`flex relative items-center ${isCollapsed ? 'justify-center' : 'justify-between'} p-5 pb-5`}>
+                    <div className="flex items-center gap-3">
+                        <Logo />
+                        <span
+                            className={`transition-all duration-300 ease-in-out inline-block align-middle
+                            ${isCollapsed ? 'opacity-0 max-w-0 w-0 ml-0' : 'opacity-100 max-w-[160px] w-full ml-1'}
+                            overflow-hidden whitespace-nowrap`}
+                        >
+                            <h2 className="text-xs uppercase font-bold leading-tight text-[#1D1F2C] font-sans">
+                                The White <br /> Eagles Academy
+                            </h2>
+                        </span>
                     </div>
 
                     {/* Toggle button for large screens */}

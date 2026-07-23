@@ -4,37 +4,36 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { FcGoogle } from 'react-icons/fc'
 import { MdEmail } from 'react-icons/md'
 import { FaLock, FaRegEye, FaRegEyeSlash } from 'react-icons/fa'
 import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { type LoginFormData } from '@/hooks/auth/useLoginLogic'
+import Logo from '@/components/Icons/Logo'
 
 interface LoginLeftSideProps {
     onSubmit: (data: LoginFormData) => void;
     isLoading: boolean;
-    handleGoogleLogin: () => void;
     isRedirecting: boolean;
 }
 
 export default function LoginLeftSide({
     onSubmit,
     isLoading,
-    handleGoogleLogin,
     isRedirecting
 }: LoginLeftSideProps) {
     const [showPassword, setShowPassword] = useState(false);
-    const { register, handleSubmit, formState: { errors } } = useForm<LoginFormData>();
+    const { register, handleSubmit, setValue, formState: { errors } } = useForm<LoginFormData>();
 
     return (
         <div className={`flex-1 flex items-center justify-center py-12 w-full px-5 z-10 transition-opacity duration-300 ${isRedirecting ? 'opacity-0 pointer-events-none' : ''}`}>
             <div className="w-full lg:max-w-xl bg-white/80 backdrop-blur-xl border border-white/20 rounded-2xl p-8 lg:p-10">
                 {/* Header */}
-                <div className="flex flex-col items-center mb-8">
+                <div className="flex flex-col items-center mb-6">
                     <div className="flex items-center gap-4">
-                        <h2 className="text-2xl font-bold text-[#1D1F2C] font-sans blue_text uppercase tracking-wide">
-                            Logo Here
+                        <Logo />
+                        <h2 className="text-xl font-bold text-[#1D1F2C] font-sans">
+                            The White <br /> Eagles Academy
                         </h2>
                     </div>
                     <p className="text-center text-lg mt-4 font-medium font-sans text-gray-600">
@@ -42,26 +41,35 @@ export default function LoginLeftSide({
                     </p>
                 </div>
 
+                {/* Demo Credentials */}
+                <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p className="text-sm font-semibold text-slate-700 mb-2">Quick Demo Access:</p>
+                    <div className="flex flex-wrap gap-2">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setValue('email', 'student@gmail.com', { shouldValidate: true });
+                                setValue('password', '123456', { shouldValidate: true });
+                            }}
+                            className="flex-1 min-w-[120px] px-3 py-2 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors cursor-pointer"
+                        >
+                            🔑 Student Demo
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setValue('email', 'admin@admin.com', { shouldValidate: true });
+                                setValue('password', '123456', { shouldValidate: true });
+                            }}
+                            className="flex-1 min-w-[120px] px-3 py-2 text-xs font-medium text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 rounded-lg transition-colors cursor-pointer"
+                        >
+                            🛠️ Admin Demo
+                        </button>
+                    </div>
+                </div>
+
                 {/* Login Form */}
                 <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                    {/* Google Login Button */}
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="w-full cursor-pointer border-gray-200 bg-white hover:bg-gray-50 py-6 flex items-center justify-center gap-3 text-lg  hover:shadow-md transition-all duration-300 rounded-xl"
-                        onClick={handleGoogleLogin}
-                    >
-                        <FcGoogle className="text-2xl" />
-                        <span className="text-base font-medium text-gray-700">Continue with Google</span>
-                    </Button>
-
-                    {/* Divider */}
-                    <div className="flex items-center my-7">
-                        <div className="flex-grow h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
-                        <span className="mx-4 text-gray-500 text-sm font-medium">or sign in with email</span>
-                        <div className="flex-grow h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
-                    </div>
-
                     {/* Email Input */}
                     <div>
                         <div className="relative">
@@ -157,7 +165,7 @@ export default function LoginLeftSide({
                 </div>
 
                 {/* Demo Credentials */}
-                <div className="mt-6 p-4 bg-gradient-to-br from-gray-50 to-blue-50/30 rounded-xl border border-gray-100">
+                {/* <div className="mt-6 p-4 bg-gradient-to-br from-gray-50 to-blue-50/30 rounded-xl border border-gray-100">
                     <p className="text-sm text-gray-700 font-semibold mb-2">Demo Credentials:</p>
                     <div className="text-xs text-gray-600 space-y-1">
                         <p>
@@ -167,7 +175,7 @@ export default function LoginLeftSide({
                             <strong className="text-gray-800">Admin:</strong> admin@admin.com / 123456
                         </p>
                     </div>
-                </div>
+                </div> */}
             </div>
         </div>
     )

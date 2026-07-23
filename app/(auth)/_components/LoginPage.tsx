@@ -44,7 +44,6 @@ export default function LoginPage() {
                 <LoginLeftSide
                     onSubmit={loginLogic.handleLogin}
                     isLoading={loginLogic.isLoading}
-                    handleGoogleLogin={loginLogic.handleGoogleLogin}
                     isRedirecting={loginLogic.isRedirecting}
                 />
                 <LoginRightSide />

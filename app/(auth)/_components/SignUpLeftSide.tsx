@@ -4,24 +4,22 @@ import React, { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { FcGoogle } from 'react-icons/fc'
 import { MdEmail } from 'react-icons/md'
 import { FaLock, FaRegEye, FaRegEyeSlash, FaUser } from 'react-icons/fa'
 import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { type RegisterFormData } from '@/hooks/auth/useRegisterLogic'
+import Logo from '@/components/Icons/Logo'
 
 interface SignUpLeftSideProps {
     onSubmit: (data: RegisterFormData, resetForm?: () => void) => void;
     isLoading: boolean;
-    handleGoogleLogin: () => void;
     error?: string | null;
 }
 
 export default function SignUpLeftSide({
     onSubmit,
     isLoading,
-    handleGoogleLogin,
     error
 }: SignUpLeftSideProps) {
     const [showPassword, setShowPassword] = useState(false);
@@ -35,8 +33,9 @@ export default function SignUpLeftSide({
                 {/* Header */}
                 <div className="flex flex-col items-center mb-8">
                     <div className="flex items-center gap-4">
-                        <h2 className="text-2xl font-bold text-[#1D1F2C] font-sans blue_text uppercase tracking-wide">
-                            Logo Here
+                        <Logo />
+                        <h2 className="text-xl font-bold text-[#1D1F2C] font-sans">
+                            The White <br /> Eagles Academy
                         </h2>
                     </div>
                     <p className="text-center text-lg mt-4 font-medium font-sans text-gray-600">
@@ -46,25 +45,8 @@ export default function SignUpLeftSide({
 
                 {/* Registration Form */}
                 <form onSubmit={handleSubmit((data) => onSubmit(data, reset))} className="space-y-5">
-                    {/* Google Login Button */}
-                    <Button
-                        type="button"
-                        variant="outline"
-                        className="w-full cursor-pointer border-gray-200 bg-white hover:bg-gray-50 py-6 flex items-center justify-center gap-3 text-lg hover:shadow-md transition-all duration-300 rounded-xl"
-                        onClick={handleGoogleLogin}
-                    >
-                        <FcGoogle className="text-2xl" />
-                        <span className="text-base font-medium text-gray-700">Continue with Google</span>
-                    </Button>
 
 
-
-                    {/* Divider */}
-                    <div className="flex items-center my-7">
-                        <div className="flex-grow h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
-                        <span className="mx-4 text-gray-500 text-sm font-medium">or sign up with email</span>
-                        <div className="flex-grow h-px bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
-                    </div>
 
                     {/* Error message display */}
                     {error && (

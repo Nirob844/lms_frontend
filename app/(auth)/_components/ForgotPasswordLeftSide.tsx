@@ -9,6 +9,7 @@ import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { type ForgotPasswordFormData } from '@/hooks/auth/useForgotPasswordLogic'
 import OtpVerifyPage from './OtpVerify'
+import Logo from '@/components/Icons/Logo'
 
 interface ForgotPasswordLeftSideProps {
     onSubmit: (data: ForgotPasswordFormData) => Promise<{ success: boolean; error?: string }>;
@@ -33,8 +34,9 @@ export default function ForgotPasswordLeftSide({
                 {/* Header */}
                 <div className="flex flex-col items-center mb-8">
                     <div className="flex items-center gap-4">
-                        <h2 className="text-2xl font-bold text-[#1D1F2C] font-sans blue_text uppercase tracking-wide">
-                            Logo Here
+                        <Logo />
+                        <h2 className="text-xl font-bold text-[#1D1F2C] font-sans">
+                            The White <br /> Eagles Academy
                         </h2>
                     </div>
                     {step === 'email' ? (
