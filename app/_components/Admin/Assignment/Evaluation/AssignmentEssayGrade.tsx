@@ -232,7 +232,7 @@ export default function AssignmentEssayGrade() {
         <div className="bg-white rounded-lg p-4 border border-gray-100">
             <div className="flex flex-col xl:flex-row gap-4 xl:gap-0 justify-between items-center mb-4">
                 <h2 className="text-lg sm:text-xl font-semibold text-gray-900">
-                    Assignment (Essay)
+                    Assignment
                 </h2>
 
                 <div className="flex flex-col  lg:flex-row items-center gap-2">

@@ -113,8 +113,8 @@ export default function SignUpLeftSide({
                                 {...register('password', {
                                     required: 'Password is required',
                                     minLength: {
-                                        value: 8,
-                                        message: 'Password must be at least 8 characters'
+                                        value: 6,
+                                        message: 'Password must be at least 6 characters'
                                     }
                                 })}
                                 className="pl-12 pr-12 py-6 text-base border-2 border-gray-200 focus:border-blue-500 rounded-xl transition-all duration-300 bg-white/50 backdrop-blur-sm relative z-0"

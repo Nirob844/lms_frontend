@@ -136,7 +136,7 @@ export default function AssignmentQuiz() {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4 border-b border-gray-200 pb-4">
                     <h1 className="text-lg sm:text-xl font-semibold text-gray-900">
-                        Assignments (Quiz)
+                        Quiz
                     </h1>
                     <div >
 
@@ -145,7 +145,7 @@ export default function AssignmentQuiz() {
                             className="bg-[#0F2598] cursor-pointer hover:bg-[#0F2598]/80 text-white px-4 py-2 rounded-lg flex items-center transition-all duration-300 gap-2"
                         >
                             <Plus className="w-4 h-4" />
-                            Create new Assignment
+                            Create new Quiz
                         </Button>
                     </div>
                 </div>

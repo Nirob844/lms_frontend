@@ -1,10 +1,11 @@
 'use client'
-import React from 'react';
+import React, { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useGetCheckoutQuery } from '@/rtk/api/users/paymentsApis';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import { useCheckAuthQuery } from '@/rtk/api/authApi';
 
 interface PaymentsSuccessProps {
     checkoutId: string;
@@ -13,6 +14,13 @@ interface PaymentsSuccessProps {
 
 export default function PaymentsSuccess({ checkoutId, paymentIntent }: PaymentsSuccessProps) {
     const router = useRouter();
+    const { refetch: refetchAuth } = useCheckAuthQuery();
+    
+    useEffect(() => {
+        // Refetch user credentials so the user type is updated from 'user' to 'student' in Redux
+        refetchAuth();
+    }, [refetchAuth]);
+
     const { data: checkoutData, isLoading, error } = useGetCheckoutQuery(checkoutId);
     const currentCheckout = checkoutData?.data;
 
@@ -52,10 +60,10 @@ export default function PaymentsSuccess({ checkoutId, paymentIntent }: PaymentsS
 
 
     const handleBackToDashboard = () => {
-        router.push('/user/dashboard');
+        window.location.href = '/user/dashboard';
     }
     const handleStartLearning = () => {
-        router.push('/user/my-courses');
+        window.location.href = '/user/my-courses';
     }
     return (
         <div className="w-full bg-white rounded-2xl shadow p-8">

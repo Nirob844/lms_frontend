@@ -35,8 +35,8 @@ export default function CreateAssignmentsPage() {
             {/* tabs buttons */}
             <Tabs value={activeTab} onValueChange={handleTabChange}>
                 <TabsList className="w-full justify-start overflow-x-auto rounded-xl bg-white py-2 px-2">
-                    <TabsTrigger value="quiz" className="cursor-pointer w-fit sm:w-1/2 text-muted-foreground py-3 data-[state=active]:text-[#0F2598] data-[state=active]:bg-[rgba(15,37,152,0.05)] text-sm">Assignment (Quiz)</TabsTrigger>
-                    <TabsTrigger value="essay" className="text-muted-foreground cursor-pointer w-fit sm:w-1/2 py-3 data-[state=active]:text-[#0F2598] data-[state=active]:bg-[rgba(15,37,152,0.05)] text-sm">Assignment (Essay)</TabsTrigger>
+                    <TabsTrigger value="quiz" className="cursor-pointer w-fit sm:w-1/2 text-muted-foreground py-3 data-[state=active]:text-[#0F2598] data-[state=active]:bg-[rgba(15,37,152,0.05)] text-sm">Quiz</TabsTrigger>
+                    <TabsTrigger value="essay" className="text-muted-foreground cursor-pointer w-fit sm:w-1/2 py-3 data-[state=active]:text-[#0F2598] data-[state=active]:bg-[rgba(15,37,152,0.05)] text-sm">Assignment</TabsTrigger>
                 </TabsList>
                 {/* tabs content */}
                 <TabsContent value="quiz" className="mt-6">

@@ -108,7 +108,7 @@ export default function AssignmentEssay() {
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4 border-b border-gray-200 pb-4">
                     <h1 className="text-lg sm:text-xl font-semibold text-gray-900">
-                        Assignments (Essay)
+                        Assignment
                     </h1>
                     <Button
                         onClick={handleCreateAssignment}

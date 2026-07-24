@@ -14,6 +14,7 @@ interface CoursesModulesProps {
 export default function CoursesModules({ seriesId, initialLessonId }: CoursesModulesProps) {
   const [isTheaterMode, setIsTheaterMode] = useState(false);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+  const [isDrmTokenReady, setIsDrmTokenReady] = useState(false);
   const [currentVideo, setCurrentVideo] = useState({
     video_id: "placeholder",
     video_title: "",
@@ -45,6 +46,7 @@ export default function CoursesModules({ seriesId, initialLessonId }: CoursesMod
       video_type: "lesson"
     });
     setVideoKey(prev => prev + 1);
+    setIsDrmTokenReady(false);
 
     setSelectedItemId(lessonId);
     
@@ -57,27 +59,48 @@ export default function CoursesModules({ seriesId, initialLessonId }: CoursesMod
     
     // Fetch metadata for header display
     fetchLesson(lessonId);
+  }, [fetchLesson, selectedItemId]);
 
-    // DRM flow: get token, store in cookie, warm playlist, then set DRM URL to play
+  // Fetch DRM token whenever the selected lesson ID changes (click or initial load)
+  useEffect(() => {
+    if (!selectedItemId) {
+      setIsDrmTokenReady(false);
+      return;
+    }
+
+    setIsDrmTokenReady(false);
+
+    let active = true;
     (async () => {
       try {
-        const tokenResp: any = await postLessonIdToken({ lesson_id: lessonId }).unwrap();
+        const tokenResp: any = await postLessonIdToken({ lesson_id: selectedItemId }).unwrap();
+        if (!active) return;
         const token: string | undefined = tokenResp?.data?.token;
         const expiresIn: number | undefined = tokenResp?.data?.expiresIn;
         if (token) {
           // store DRM token in cookie and localStorage for Shaka request headers
           const maxAge = typeof expiresIn === 'number' ? Math.max(1, expiresIn - 5) : 55;
           setCookie('drm_token', token, { maxAgeSeconds: maxAge });
+          setIsDrmTokenReady(true);
+        } else {
+          setIsDrmTokenReady(true);
         }
-      } catch (_) {
-        // ignore token errors, player will show error if needed
+      } catch (error) {
+        console.error('Error fetching DRM token:', error);
+        if (active) {
+          setIsDrmTokenReady(true); // set ready anyway so player can attempt loading and trigger its error UI
+        }
       }
     })();
-  }, [fetchLesson, postLessonIdToken, selectedItemId]);
+
+    return () => {
+      active = false;
+    };
+  }, [selectedItemId, postLessonIdToken]);
 
 
   useEffect(() => {
-    if (!lessonResponse?.data || !selectedItemId) return;
+    if (!lessonResponse?.data || !selectedItemId || !isDrmTokenReady) return;
     const lesson = lessonResponse.data as any;
     
     // Get series title from the series data if available
@@ -105,7 +128,7 @@ export default function CoursesModules({ seriesId, initialLessonId }: CoursesMod
       }
       return prev;
     });
-  }, [lessonResponse?.data, selectedItemId, seriesResponse?.data]);
+  }, [lessonResponse?.data, selectedItemId, seriesResponse?.data, isDrmTokenReady]);
 
   // Handle initial lesson selection from URL
   useEffect(() => {

@@ -191,14 +191,15 @@ export default function DiscoverCourses({ courseId, courseData }: DiscoverCourse
                         {course?.title}
                     </h1>
                     {course?.thumbnail_url && course?.title && (
-                        <Image
-                            src={course.thumbnail_url}
-                            alt={course.title}
-                            className="w-full object-cover rounded-2xl mb-6"
-                            width={500}
-                            height={500}
-                            priority
-                        />
+                        <div className="relative w-full max-w-[480px] aspect-video mb-6 overflow-hidden rounded-2xl border border-gray-100">
+                            <Image
+                                src={course.thumbnail_url}
+                                alt={course.title}
+                                fill
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
                     )}
                     <div className="mb-6">
                         <div className="text-[#0f2598] font-semibold text-xl mb-2">
